@@ -1,0 +1,32 @@
+{
+  "manifestVersion": 1,
+  "id": "context-agent-extension",
+  "name": "Context Agent Extension",
+  "publisher": "repo-mate",
+  "version": "0.0.1",
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "description": "Generates and commits repo context files automatically.",
+  "categories": ["Azure Pipelines"],
+  "icons": {
+    "default": "icons/icon.png"
+  },
+  "files": [
+    {
+      "path": "tasks"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "context-generator-task",
+      "type": "ms.vss-distributed-task.task",
+      "targets": ["ms.vss-distributed-task.tasks"],
+      "properties": {
+        "name": "tasks/context-generator"
+      }
+    }
+  ]
+}

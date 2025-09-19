@@ -1,0 +1,21 @@
+trigger:
+- main  # Run when pushing to main branch
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- checkout: self
+  persistCredentials: true   # this ensures the OAuth token is available
+
+# Run your extension task
+- task: ContextGenerator@0   # this comes from your extension
+  inputs:
+    contextOutput: 'repo.context.json'
+    commitStrategy: 'pull_request'
+
+# Publish the generated file as a pipeline artifact
+- task: PublishBuildArtifacts@1
+  inputs:
+    pathToPublish: 'repo.context.json'
+    artifactName: 'repo-context'
